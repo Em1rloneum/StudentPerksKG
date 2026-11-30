@@ -233,6 +233,9 @@ h1 em, .cta-section em { color: #55b986; font-style: normal; }
 .benefit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
 .benefit-card { min-height: 255px; padding: 22px; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); transition: transform .2s ease, box-shadow .2s ease; }
 .benefit-card:hover, .category-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.benefits-grid .benefit-card { position: relative; }
+.benefits-grid .benefit-card h3 a::after { position: absolute; inset: 0; content: ""; }
+.benefits-grid .benefit-card h3 a:focus-visible::after { outline: 2px solid var(--ink); outline-offset: 3px; }
 .card-topline { display: flex; justify-content: space-between; align-items: center; }
 .tool-icon { width: 39px; height: 39px; border-radius: 10px; font-size: 14px; }
 .tool-sun { background: #fff0a8; color: #735d1a; }
@@ -242,6 +245,10 @@ h1 em, .cta-section em { color: #55b986; font-style: normal; }
 .tool-green { background: #cdeed9; color: #3e9766; }
 .save-button { border: 0; background: transparent; color: #a5afaa; font-size: 24px; line-height: 1; cursor: pointer; }
 .save-button:hover, .save-button.is-saved { color: #dc6e79; }
+.save-action { display: flex; align-items: center; gap: 8px; color: #a5afaa; }
+.save-action form { display: flex; align-items: center; }
+.save-label { color: inherit; font-size: 14px; }
+.save-action:hover .save-label, .save-action.is-saved .save-label { color: #dc6e79; }
 .card-provider { margin: 17px 0 4px; color: #819087; font-size: 11px; }
 .benefit-card h3 { margin: 0 0 9px; font-size: 17px; letter-spacing: -.5px; }
 .card-description { min-height: 48px; color: #75817b; font-size: 12px; line-height: 1.55; }

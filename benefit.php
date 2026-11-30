@@ -93,7 +93,21 @@ require __DIR__ . '/includes/header.php';
             <a class="back-link" href="benefits.php">← Back to all benefits</a>
             <div class="detail-layout">
                 <article class="detail-card">
-                    <div class="detail-card-top"><span class="tool-icon tool-blue"><?= htmlspecialchars(strtoupper(substr($benefit['provider'], 0, 2)), ENT_QUOTES, 'UTF-8') ?></span><?php if (is_logged_in()): ?><form method="post"><input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8') ?>"><input type="hidden" name="save_action" value="<?= $isSaved ? 'remove' : 'save' ?>"><button class="save-button <?= $isSaved ? 'is-saved' : '' ?>" type="submit" aria-label="<?= $isSaved ? 'Remove this benefit from saved benefits' : 'Save this benefit' ?>"><?= $isSaved ? '♥' : '♡' ?></button></form><?php else: ?><a class="save-button" href="login.php?redirect=<?= urlencode($_SERVER['REQUEST_URI'] ?? 'benefit.php') ?>" aria-label="Sign in to save this benefit">♡</a><?php endif; ?></div>
+                    <div class="detail-card-top">
+                        <span class="tool-icon tool-blue"><?= htmlspecialchars(strtoupper(substr($benefit['provider'], 0, 2)), ENT_QUOTES, 'UTF-8') ?></span>
+                        <div class="save-action <?= $isSaved ? 'is-saved' : '' ?>">
+                            <span class="save-label">Save</span>
+                            <?php if (is_logged_in()): ?>
+                                <form method="post">
+                                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8') ?>">
+                                    <input type="hidden" name="save_action" value="<?= $isSaved ? 'remove' : 'save' ?>">
+                                    <button class="save-button <?= $isSaved ? 'is-saved' : '' ?>" type="submit" aria-label="<?= $isSaved ? 'Remove this benefit from saved benefits' : 'Save this benefit' ?>"><?= $isSaved ? '♥' : '♡' ?></button>
+                                </form>
+                            <?php else: ?>
+                                <a class="save-button" href="login.php?redirect=<?= urlencode($_SERVER['REQUEST_URI'] ?? 'benefit.php') ?>" aria-label="Sign in to save this benefit">♡</a>
+                            <?php endif; ?>
+                        </div>
+                    </div>
                     <p class="card-provider"><?= htmlspecialchars($benefit['provider'], ENT_QUOTES, 'UTF-8') ?></p>
                     <h1><?= htmlspecialchars($benefit['title'], ENT_QUOTES, 'UTF-8') ?></h1>
                     <div class="detail-tags"><span class="tag tag-green"><?= htmlspecialchars(ucfirst($benefit['benefit_type']), ENT_QUOTES, 'UTF-8') ?></span><span><?= htmlspecialchars($benefit['category_name'], ENT_QUOTES, 'UTF-8') ?></span></div>
