@@ -242,6 +242,10 @@ h1 em, .cta-section em { color: #55b986; font-style: normal; }
 .tool-green { background: #cdeed9; color: #3e9766; }
 .save-button { border: 0; background: transparent; color: #a5afaa; font-size: 24px; line-height: 1; cursor: pointer; }
 .save-button:hover, .save-button.is-saved { color: #dc6e79; }
+.save-action { display: flex; align-items: center; gap: 8px; color: #a5afaa; }
+.save-action form { display: flex; align-items: center; }
+.save-label { color: inherit; font-size: 14px; }
+.save-action:hover .save-label, .save-action.is-saved .save-label { color: #dc6e79; }
 .card-provider { margin: 17px 0 4px; color: #819087; font-size: 11px; }
 .benefit-card h3 { margin: 0 0 9px; font-size: 17px; letter-spacing: -.5px; }
 .card-description { min-height: 48px; color: #75817b; font-size: 12px; line-height: 1.55; }
