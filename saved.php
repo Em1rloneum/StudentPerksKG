@@ -51,7 +51,7 @@ require __DIR__ . '/includes/header.php';
             <?php if ($benefits === []): ?>
                 <div class="empty-state"><h2>Your saved list is empty</h2><p>Browse the directory and save benefits you want to explore later.</p><a class="button button-dark" href="benefits.php">Discover benefits</a></div>
             <?php else: ?>
-                <div class="benefit-grid directory-grid">
+                <div class="benefit-grid directory-grid saved-grid">
                     <?php foreach ($benefits as $benefit): ?>
                         <article class="benefit-card">
                             <div class="card-topline"><span class="tool-icon tool-blue"><?= htmlspecialchars(strtoupper(substr($benefit['provider'], 0, 2)), ENT_QUOTES, 'UTF-8') ?></span><form method="post"><input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8') ?>"><input type="hidden" name="benefit_id" value="<?= (int) $benefit['id'] ?>"><input type="hidden" name="action" value="remove"><button class="save-button is-saved" type="submit" aria-label="Remove <?= htmlspecialchars($benefit['title'], ENT_QUOTES, 'UTF-8') ?>">♥</button></form></div>
