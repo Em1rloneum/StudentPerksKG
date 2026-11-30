@@ -233,9 +233,10 @@ h1 em, .cta-section em { color: #55b986; font-style: normal; }
 .benefit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
 .benefit-card { min-height: 255px; padding: 22px; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); transition: transform .2s ease, box-shadow .2s ease; }
 .benefit-card:hover, .category-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
-.benefits-grid .benefit-card { position: relative; }
-.benefits-grid .benefit-card h3 a::after { position: absolute; inset: 0; content: ""; }
-.benefits-grid .benefit-card h3 a:focus-visible::after { outline: 2px solid var(--ink); outline-offset: 3px; }
+.benefits-grid .benefit-card, .saved-grid .benefit-card { position: relative; }
+.benefits-grid .benefit-card h3 a::after, .saved-grid .benefit-card h3 a::after { position: absolute; inset: 0; content: ""; }
+.benefits-grid .benefit-card h3 a:focus-visible::after, .saved-grid .benefit-card h3 a:focus-visible::after { outline: 2px solid var(--ink); outline-offset: 3px; }
+.saved-grid .card-topline form { position: relative; z-index: 1; }
 .card-topline { display: flex; justify-content: space-between; align-items: center; }
 .tool-icon { width: 39px; height: 39px; border-radius: 10px; font-size: 14px; }
 .tool-sun { background: #fff0a8; color: #735d1a; }
