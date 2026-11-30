@@ -72,7 +72,7 @@ require __DIR__ . '/includes/header.php';
             <?php if ($benefits === []): ?>
                 <div class="empty-state"><h2>No benefits match those filters</h2><p>Try a broader search or clear one of the filters.</p><a class="button button-dark" href="benefits.php">Clear filters</a></div>
             <?php else: ?>
-                <div class="benefit-grid directory-grid">
+                <div class="benefit-grid directory-grid benefits-grid">
                     <?php foreach ($benefits as $benefit): ?>
                         <article class="benefit-card">
                             <div class="card-topline"><span class="tool-icon tool-blue"><?= htmlspecialchars(strtoupper(substr($benefit['provider'], 0, 2)), ENT_QUOTES, 'UTF-8') ?></span><span class="availability <?= $benefit['kyrgyzstan_status'] === 'confirmed' ? 'availability-confirmed' : 'availability-review' ?>"><?= $benefit['kyrgyzstan_status'] === 'confirmed' ? 'Confirmed' : 'Needs review' ?></span></div>
