@@ -25,6 +25,7 @@
         <span>Built for students in Kyrgyzstan</span>
     </div>
 </footer>
+<?php if (function_exists('current_user') && current_user() !== null && isset($pdo)) { require __DIR__ . '/onboarding_modal.php'; } ?>
 <script src="assets/js/main.js"></script>
 </body>
 </html>

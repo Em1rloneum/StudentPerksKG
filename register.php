@@ -47,7 +47,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ]);
             session_regenerate_id(true);
             $_SESSION['user'] = ['id' => (int) $pdo->lastInsertId(), 'name' => $name, 'email' => $email, 'role' => 'student'];
-            header('Location: saved.php');
+            // The onboarding pop-up opens automatically because the new student has no profile yet.
+            unset($_SESSION['onboarding_skipped']);
+            header('Location: index.php');
             exit;
         }
     }

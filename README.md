@@ -29,6 +29,14 @@ For an existing database, run `database/customer_functionality_migration.sql` on
 
 To send opt-in expiry emails, configure PHP mail delivery on the host (for example, SMTP through the host's PHP mail setup), set `MAIL_FROM` and `APP_URL`, then schedule `php scripts/send_expiry_reminders.php` to run daily. On Windows Task Scheduler, run it once each morning with the PHP executable as the program and the script's absolute path as its argument. The script records successful sends so each registration gets at most one reminder.
 
+## Student profiles, recommendations and reviews
+
+For an existing database, run `database/profile_reviews_migration.sql` once (a fresh install from `database/schema.sql` already includes it).
+
+- **Onboarding pop-up:** right after registering, students are asked for their university, year of study, field of study, interests (categories) and the kinds of opportunities they want. They can skip it; it can be reopened later with **Edit preferences** on the **For you** page.
+- **For you (`recommendations.php`):** benefits are scored against the profile — matching interests, categories and keywords for the student's field, preferred benefit types, how many students in the same field saved it, and student ratings — and each card says why it was picked.
+- **Reviews:** every benefit page has a **What students say** section. Students mark whether they used the opportunity or are planning to, leave a comment, and (if they used it) a 1–5 star rating. The average rating and star breakdown are shown on the benefit page and on Discover/For you cards. Students can edit or delete their own review; admins can delete any review.
+
 ## Creating an administrator
 
 Do not hardcode a production administrator password. After importing the schema, create a normal account through `register.php`, then promote that account locally from phpMyAdmin:
