@@ -42,7 +42,87 @@ document.addEventListener('DOMContentLoaded', function () {
 
     setupOnboardingDialog();
     setupReviewForm();
+    setupHomeAnimations();
 });
+
+function setupHomeAnimations() {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Rotating word in the hero headline.
+    const rotator = document.querySelector('.word-rotator');
+    if (rotator && !reduceMotion) {
+        const text = rotator.querySelector('.word-rotator-text');
+        const words = JSON.parse(rotator.dataset.words || '[]');
+        let index = 0;
+        if (words.length > 1) {
+            setInterval(function () {
+                text.classList.add('is-leaving');
+                setTimeout(function () {
+                    index = (index + 1) % words.length;
+                    text.textContent = words[index];
+                    text.classList.remove('is-leaving');
+                    text.classList.add('is-entering');
+                    void text.offsetWidth; // restart the transition
+                    text.classList.remove('is-entering');
+                }, 350);
+            }, 2600);
+        }
+    }
+
+    // Shuffle the hero card deck: the front card moves to the back.
+    const deckCards = Array.from(document.querySelectorAll('.deck-card'));
+    if (deckCards.length > 1 && !reduceMotion) {
+        const deck = document.querySelector('.hero-deck');
+        let paused = false;
+        deck.addEventListener('mouseenter', function () { paused = true; });
+        deck.addEventListener('mouseleave', function () { paused = false; });
+        setInterval(function () {
+            if (paused || document.hidden) return;
+            deckCards.forEach(function (card) {
+                const pos = (Number(card.dataset.pos) + deckCards.length - 1) % deckCards.length;
+                card.dataset.pos = String(pos);
+                card.tabIndex = pos === 0 ? 0 : -1;
+            });
+        }, 3500);
+    }
+
+    const revealTargets = document.querySelectorAll('.reveal');
+    const counters = document.querySelectorAll('[data-count-to]');
+    if (!('IntersectionObserver' in window) || reduceMotion) return;
+
+    // Fade sections in as they scroll into view.
+    if (revealTargets.length) {
+        document.documentElement.classList.add('js-reveal');
+        const revealObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        revealTargets.forEach(function (el) { revealObserver.observe(el); });
+    }
+
+    // Count the hero statistics up from zero.
+    const countObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            countObserver.unobserve(entry.target);
+            const el = entry.target;
+            const target = Number(el.dataset.countTo) || 0;
+            const start = performance.now();
+            const duration = 1200;
+            function tick(now) {
+                const progress = Math.min(1, (now - start) / duration);
+                el.textContent = String(Math.round(target * (1 - Math.pow(1 - progress, 3))));
+                if (progress < 1) requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+        });
+    }, { threshold: 0.5 });
+    counters.forEach(function (el) { countObserver.observe(el); });
+}
 
 function setupOnboardingDialog() {
     const dialog = document.getElementById('onboarding-dialog');

@@ -37,6 +37,10 @@ For an existing database, run `database/profile_reviews_migration.sql` once (a f
 - **For you (`recommendations.php`):** benefits are scored against the profile — matching interests, categories and keywords for the student's field, preferred benefit types, how many students in the same field saved it, and student ratings — and each card says why it was picked.
 - **Reviews:** every benefit page has a **What students say** section. Students mark whether they used the opportunity or are planning to, leave a comment, and (if they used it) a 1–5 star rating. The average rating and star breakdown are shown on the benefit page and on Discover/For you cards. Students can edit or delete their own review; admins can delete any review.
 
+## More opportunities (December 2026)
+
+`database/more_opportunities.sql` adds 26 free or student-priced opportunities (cloud credits, free software, free certificate courses, hackathons, contests, scholarships and free e-books) and a **Scholarships, programs & events** category. Load it once in HeidiSQL (File → Load SQL file → F9). It is safe to run again. Fresh installs get it from `schema.sql`. Offers marked *Needs verification* should be checked by an admin against the official page before being set to *Confirmed*.
+
 ## Creating an administrator
 
 Do not hardcode a production administrator password. After importing the schema, create a normal account through `register.php`, then promote that account locally from phpMyAdmin:

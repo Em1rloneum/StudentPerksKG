@@ -12,6 +12,7 @@
             <a href="benefits.php">All benefits</a>
             <a href="benefits.php?category=software">Software &amp; tools</a>
             <a href="benefits.php?category=courses">Courses</a>
+            <a href="benefits.php?category=programs">Scholarships &amp; events</a>
         </div>
         <div>
             <h2>StudentPerks</h2>
