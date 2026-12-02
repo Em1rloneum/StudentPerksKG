@@ -1,3 +1,4 @@
+SET NAMES utf8mb4;
 -- StudentPerks KG: additional student opportunities (researched December 2026).
 -- Safe to run more than once: existing slugs are updated, not duplicated.
 -- All offers should still be checked by an admin against the official page.

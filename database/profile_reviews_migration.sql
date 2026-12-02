@@ -1,3 +1,4 @@
+SET NAMES utf8mb4;
 -- Run once against an existing StudentPerks KG database.
 -- Adds student profiles (onboarding pop-up), interests, and benefit reviews.
 USE studentperks_kg;

@@ -1,3 +1,4 @@
+SET NAMES utf8mb4;
 -- Run once against an existing StudentPerks KG database.
 ALTER TABLE users ADD COLUMN expiry_email_notifications TINYINT(1) NOT NULL DEFAULT 0;
 ALTER TABLE benefits MODIFY benefit_type ENUM('free', 'discounted', 'premium', 'trial', 'event') NOT NULL;
